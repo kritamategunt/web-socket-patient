@@ -3,7 +3,12 @@ const { Server } = require("socket.io");
 
 const PORT = process.env.PORT || 3001;
 
-const server = http.createServer();
+console.log("Starting socket server...");
+
+const server = http.createServer((req, res) => {
+  res.writeHead(200);
+  res.end("Socket server running");
+});
 
 const io = new Server(server, {
   cors: {
@@ -16,10 +21,8 @@ io.on("connection", (socket) => {
 });
 
 server.listen(PORT, "0.0.0.0", () => {
-  console.log("Socket server running on", PORT);
+  console.log("Server running on port", PORT);
 });
-
-
 let activePatients = {};
 let submittedPatients = [];
 let staffClients = new Set();
