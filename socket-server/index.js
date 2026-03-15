@@ -1,7 +1,7 @@
 const http = require("http");
 const { Server } = require("socket.io");
 
-const PORT = process.env.PORT || 3001;
+const PORT = process.env.PORT || 8080;
 
 console.log("Starting socket server...");
 
@@ -16,13 +16,10 @@ const io = new Server(server, {
   },
 });
 
-io.on("connection", (socket) => {
-  console.log("client connected:", socket.id);
-});
-
 server.listen(PORT, "0.0.0.0", () => {
   console.log("Server running on port", PORT);
 });
+
 let activePatients = {};
 let submittedPatients = [];
 let staffClients = new Set();
